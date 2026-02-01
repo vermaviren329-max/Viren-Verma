@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Math Video Solver</title>
+</head>
+<body>
+    <h1>Enter a Math Problem</h1>
+    <input type="text" id="problem" placeholder="e.g., solve x^2 + 2x - 3 = 0">
+    <button onclick="solve()">Solve</button>
+    <div id="result"></div>
+    <video id="video" controls></video>
+
+    <script>
+        async function solve() {
+            const problem = document.getElementById('problem').value;
+            const response = await fetch('/solve', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ problem })
+            });
+            const data = await response.json();
+            document.getElementById('result').innerText = data.solution;
+            document.getElementById('video').src = data.videoUrl;
+        }
+    </script>
+</body>
+</html>
